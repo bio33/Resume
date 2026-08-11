@@ -1,44 +1,41 @@
 # Tushar Gupta: Building Systems
 
-An interactive, retro pixel-art résumé that turns a professional timeline into an explorable city. Visitors can walk between career stations, inspect project stories, switch to a separate "Beyond Work" line, or open a conventional quick résumé.
+A cinematic pixel-art résumé built around a panoramic Career City. Visitors select visually relevant career districts and read accessible HTML stories without game controls, collision systems, or a canvas engine.
 
-> This repository is the first playable boilerplate. The content and placeholder art are intentionally modular while the final résumé story is being refined.
+This branch is the first boilerplate for the revised direction.
 
-## What is included
+## Included in this milestone
 
-- Career City with Education, Early Career, Cloud Metropolis, and Tech Consultancy & Ventures stations
-- Beyond Work city with replaceable sports, music, and community locations
-- Arrow-key, A/D, and touch movement
-- Contextual `E` interaction prompts
-- React project-detail and Quick Résumé panels
-- Structured portfolio content separate from the game scene
-- Responsive layout and reduced-motion support
-- Production build, linting, and artifact checks
+- Production Career City panorama with four career chapters
+- Clickable Foundation Fields, Early Career Harbor, Cloud Metropolis, and Tech Consultancy districts
+- District hover/focus feedback and reusable story panel
+- Working Start Journey, Quick Résumé, and Side Quest City actions
+- Mobile horizontal exploration and district selector
+- Keyboard-accessible controls and reduced-motion support
+- Structured career content separated from artwork
+- Production build, linting, type, and artifact checks
 
 ## Stack
 
 - React 19 + TypeScript
 - Vinext/Vite application shell
-- Phaser 3 for the pixel-art world
-- CSS/Tailwind pipeline for the accessible website layer
-- Cloudflare-compatible static deployment output
+- CSS for hotspots, panels, transitions, and responsive behavior
+- Cloudflare-compatible deployment output
 
 ## Run locally
 
-Prerequisites: Node.js 22.13 or newer.
+Prerequisite: Node.js 22.13 or newer.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Then open the local URL printed in the terminal.
-
-## Useful commands
+## Quality checks
 
 ```bash
-npm run dev
 npm run lint
+npm run typecheck
 npm run build
 npm test
 ```
@@ -47,31 +44,25 @@ npm test
 
 ```text
 app/                    Page shell, metadata, and global styles
-components/             React UI and Phaser integration
-content/portfolio.ts    Editable stations and résumé content
-public/                 Future sprites, tilemaps, audio, and resume.pdf
+components/             Career City shell and readable panels
+content/portfolio.ts    Editable districts, landmarks, and résumé copy
+public/career-city.png  Approved panoramic artwork
 tests/                  Production-render checks
-docs/                   Architecture and roadmap notes
+docs/                   Architecture and asset notes
 ```
 
 ## Editing the portfolio
 
-Most content lives in `content/portfolio.ts`. A station controls its label, dates, description, skills, colour, world, and position. Updating copy or replacing the sports arena does not require changing the Phaser scene.
+Career copy lives in `content/portfolio.ts`. Each district defines its period, summary, landmarks, skills, accessible hotspot region, and mobile focus position. The artwork can be replaced independently as long as the hotspot percentages are recalibrated.
 
-The current player, buildings, and scenery are code-drawn placeholders. Replace them later with licensed PNG sprites, tilesets, and Tiled maps under `public/game/`.
+## Next milestones
 
-## Roadmap
-
-- Replace placeholder geometry with original pixel sprites and tilemaps
-- Build the Twin Weighbridge flagship interaction
-- Add lightweight scenes for AWS pipelines, ERP transformation, and property development
-- Finalize résumé copy, links, and downloadable PDF
-- Add screenshots, automated browser tests, and deployment workflow
-
-## Asset policy
-
-No third-party visual assets are included yet. Add every future asset and its licence to `docs/asset-licences.md` before publishing it.
+- Finalize every district’s public content and project hierarchy
+- Create focused graphics for the flagship projects
+- Build the Beyond Work panorama
+- Add the final PDF résumé, LinkedIn URL, and contact content
+- Split selected visual effects into lightweight transparent layers
 
 ## Licence
 
-Source code is released under the MIT License. Personal résumé content and future original artwork remain © Tushar Gupta unless explicitly stated otherwise.
+Source code is released under the MIT License. Personal résumé content and original project artwork remain © Tushar Gupta unless explicitly stated otherwise.

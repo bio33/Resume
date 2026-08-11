@@ -1,5 +1,8 @@
 # Asset licences
 
-The boilerplate currently draws placeholder scenery and the player with Phaser graphics. No third-party visual or audio assets are included.
+| Asset | Origin | Usage |
+|---|---|---|
+| `public/career-city.png` | Original AI-assisted concept artwork generated for Tushar Gupta’s portfolio and approved by the project owner | Portfolio scene; © Tushar Gupta |
+| Geist Sans and Geist Mono | Bundled through the application font package | Used under the package’s distributed licence |
 
-Record every future asset here with its author, source URL, licence, and any attribution requirements.
+Record every future image, icon, font, sound, or animation here before publication.

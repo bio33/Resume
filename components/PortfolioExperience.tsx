@@ -1,159 +1,200 @@
 "use client";
 
-import { useCallback, useState } from "react";
-import { GameCanvas } from "@/components/GameCanvas";
-import { careerStops, lifeStops, type PortfolioStop, type WorldId } from "@/content/portfolio";
+import { useEffect, useRef, useState } from "react";
+import { careerDistricts, type CareerDistrict } from "@/content/portfolio";
 
-type Panel = "intro" | "quick-resume" | "about" | null;
+type Panel =
+  | { kind: "district"; district: CareerDistrict }
+  | { kind: "resume" }
+  | { kind: "beyond" }
+  | null;
 
 export function PortfolioExperience() {
-  const [world, setWorld] = useState<WorldId>("career");
-  const [selected, setSelected] = useState<PortfolioStop | null>(null);
-  const [nearby, setNearby] = useState<PortfolioStop | null>(null);
-  const [panel, setPanel] = useState<Panel>("intro");
+  const [panel, setPanel] = useState<Panel>(null);
+  const [activeDistrict, setActiveDistrict] = useState(careerDistricts[0].id);
+  const sceneRef = useRef<HTMLDivElement>(null);
 
-  const inspect = useCallback((stop: PortfolioStop) => setSelected(stop), []);
-  const updateNearby = useCallback((stop: PortfolioStop | null) => setNearby(stop), []);
+  useEffect(() => {
+    if (!panel) return;
 
-  function changeWorld(nextWorld: WorldId) {
-    setSelected(null);
-    setNearby(null);
-    setWorld(nextWorld);
-    setPanel(null);
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") setPanel(null);
+    }
+
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [panel]);
+
+  function openDistrict(district: CareerDistrict) {
+    setActiveDistrict(district.id);
+    setPanel({ kind: "district", district });
+  }
+
+  function focusDistrict(district: CareerDistrict) {
+    setActiveDistrict(district.id);
+    const scene = sceneRef.current;
+    if (!scene) return;
+
+    const target = scene.scrollWidth * district.focus - scene.clientWidth / 2;
+    scene.scrollTo({ left: Math.max(0, target), behavior: "smooth" });
   }
 
   return (
-    <main className="portfolio-shell">
-      <header className="topbar">
-        <a className="brand" href="#top" aria-label="Tushar Gupta home">
-          <span className="brand-mark">TG</span>
-          <span>
-            <strong>TUSHAR GUPTA</strong>
-            <small>BUILDING SYSTEMS</small>
-          </span>
-        </a>
+    <main className="career-shell">
+      <h1 className="sr-only">Tushar Gupta: Building Systems</h1>
+      <p className="sr-only">
+        A cinematic career portfolio covering education, early career,
+        enterprise cloud engineering, and independent tech consultancy.
+      </p>
 
-        <nav aria-label="Portfolio navigation">
-          <button className={world === "career" ? "active" : ""} onClick={() => changeWorld("career")}>Career City</button>
-          <button className={world === "life" ? "active" : ""} onClick={() => changeWorld("life")}>Beyond Work</button>
-          <button onClick={() => setPanel("quick-resume")}>Quick Résumé</button>
-          <button onClick={() => setPanel("about")}>About</button>
-        </nav>
-      </header>
+      <div className="scene-viewport" ref={sceneRef} aria-label="Career City panorama">
+        <section className="career-scene">
+          {/* The scene must preserve exact pixel alignment with percentage hotspots. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="scene-art"
+            src="/career-city.png"
+            alt="Pixel-art Career City showing Foundation Fields, Early Career Harbor, Cloud Metropolis, and Tech Consultancy connected by the Career Express train."
+          />
 
-      <section className="hero-copy" id="top">
-        <p className="kicker">INTERACTIVE RESUME · PROTOTYPE 01</p>
-        <h1>{world === "career" ? "A career built like a city." : "Life beyond the terminal."}</h1>
-        <p>
-          {world === "career"
-            ? "Walk through the stations that shaped my journey—from computer science classrooms to cloud platforms and real-world consultancy."
-            : "Explore the interests, practice, and community work that keep the person behind the engineer curious."}
-        </p>
-      </section>
-
-      <section className="game-frame" aria-label="Interactive resume experience">
-        <div className="game-hud">
-          <span className="status-dot" />
-          <span>{world === "career" ? "CAREER LINE" : "LIFE LINE"}</span>
-          <span className="hud-spacer" />
-          <span>{nearby ? `NEAR: ${nearby.title.toUpperCase()}` : "FOLLOW THE TRACK →"}</span>
-        </div>
-
-        <GameCanvas world={world} onInteract={inspect} onNearbyChange={updateNearby} />
-
-        <div className="interaction-bar">
-          <div>
-            <strong>{nearby ? nearby.title : "Explore the city"}</strong>
-            <span>{nearby ? nearby.summary : "Use ← → or A/D to move between stations."}</span>
+          <div className="district-map" aria-label="Career districts">
+            {careerDistricts.map((district) => (
+              <button
+                key={district.id}
+                className={`district-hotspot district-${district.id}`}
+                style={{
+                  left: `${district.region.left}%`,
+                  width: `${district.region.width}%`,
+                }}
+                onClick={() => openDistrict(district)}
+                onFocus={() => setActiveDistrict(district.id)}
+                onMouseEnter={() => setActiveDistrict(district.id)}
+                aria-label={`Explore ${district.title}`}
+              >
+                <span>{district.title}</span>
+                <small>{district.subtitle}</small>
+              </button>
+            ))}
           </div>
-          <div className="controls" aria-label="Touch controls">
-            <button data-control="left" aria-label="Move left">←</button>
-            <button data-control="right" aria-label="Move right">→</button>
-            <button data-control="interact" className="interact" disabled={!nearby}>E · INSPECT</button>
-          </div>
-        </div>
-      </section>
 
-      <section className="route-strip" aria-label="Current route">
-        {(world === "career" ? careerStops : lifeStops).map((stop) => (
-          <button key={stop.id} onClick={() => setSelected(stop)}>
-            <span style={{ backgroundColor: `#${stop.accent.toString(16).padStart(6, "0")}` }} />
-            <strong>{stop.title}</strong>
-            <small>{stop.period}</small>
+          <nav className="art-actions" aria-label="Main portfolio actions">
+            <button className="start-action" onClick={() => openDistrict(careerDistricts[0])}>
+              <span className="sr-only">Start journey</span>
+            </button>
+            <button className="resume-action" onClick={() => setPanel({ kind: "resume" })}>
+              <span className="sr-only">Open quick résumé</span>
+            </button>
+            <button className="beyond-action" onClick={() => setPanel({ kind: "beyond" })}>
+              <span className="sr-only">Explore life beyond work</span>
+            </button>
+          </nav>
+
+          <nav className="contact-hotspots" aria-label="External links">
+            <a className="github-link" href="https://github.com/bio33" target="_blank" rel="noreferrer">
+              <span className="sr-only">Code repository on GitHub</span>
+            </a>
+            <a className="email-link" href="mailto:tushar1994gupta@gmail.com">
+              <span className="sr-only">Get in touch by email</span>
+            </a>
+          </nav>
+        </section>
+      </div>
+
+      <nav className="mobile-districts" aria-label="Choose a career district">
+        {careerDistricts.map((district, index) => (
+          <button
+            key={district.id}
+            className={activeDistrict === district.id ? "active" : ""}
+            onClick={() => focusDistrict(district)}
+          >
+            <span>0{index + 1}</span>
+            {district.shortTitle}
           </button>
         ))}
-      </section>
+      </nav>
 
-      <footer>
-        <span>© {new Date().getFullYear()} Tushar Gupta</span>
-        <span>React · TypeScript · Phaser · Pixel dreams</span>
-        <div><a href="https://github.com/bio33" target="_blank" rel="noreferrer">GitHub</a><span>LinkedIn · add URL</span></div>
-      </footer>
+      <p className="explore-hint">Select a district to open its story · swipe horizontally on smaller screens</p>
 
-      {panel === "intro" && (
-        <div className="modal-backdrop" role="presentation" onMouseDown={() => setPanel(null)}>
-          <section className="pixel-modal intro-modal" role="dialog" aria-modal="true" aria-labelledby="welcome-title" onMouseDown={(event) => event.stopPropagation()}>
-            <p className="modal-label">NEW JOURNEY</p>
-            <h2 id="welcome-title">Tushar Gupta: Building Systems</h2>
-            <p>An interactive résumé prototype. Explore the city at your pace, or jump straight to the readable résumé.</p>
-            <div className="modal-actions">
-              <button className="primary" onClick={() => setPanel(null)}>START CAREER JOURNEY</button>
-              <button onClick={() => { setWorld("life"); setPanel(null); }}>EXPLORE BEYOND WORK</button>
-              <button onClick={() => setPanel("quick-resume")}>OPEN QUICK RÉSUMÉ</button>
-            </div>
-            <small>Keyboard: arrow keys or A/D · Press E near a station</small>
-          </section>
-        </div>
-      )}
-
-      {selected && (
-        <div className="modal-backdrop" role="presentation" onMouseDown={() => setSelected(null)}>
-          <article className="pixel-modal project-modal" role="dialog" aria-modal="true" aria-labelledby="project-title" onMouseDown={(event) => event.stopPropagation()}>
-            <button className="close" onClick={() => setSelected(null)} aria-label="Close project details">×</button>
-            <p className="modal-label">{selected.eyebrow}</p>
-            <h2 id="project-title">{selected.title}</h2>
-            <p className="period">{selected.period}</p>
-            <p className="lead">{selected.summary}</p>
-            <div className="detail-grid">
-              <div><span>MISSION</span><p>{selected.mission}</p></div>
-              <div><span>IMPACT</span><p>{selected.impact}</p></div>
-            </div>
-            <div className="skill-list">{selected.skills.map((skill) => <span key={skill}>{skill}</span>)}</div>
-            <p className="placeholder-note">Content is intentionally editable while the final résumé story is being refined.</p>
-          </article>
-        </div>
-      )}
-
-      {panel === "quick-resume" && (
-        <div className="modal-backdrop" role="presentation" onMouseDown={() => setPanel(null)}>
-          <section className="pixel-modal resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-title" onMouseDown={(event) => event.stopPropagation()}>
-            <button className="close" onClick={() => setPanel(null)} aria-label="Close quick resume">×</button>
-            <p className="modal-label">QUICK RÉSUMÉ</p>
-            <h2 id="resume-title">Tushar Gupta</h2>
-            <p className="lead">Software engineer building cloud platforms, integrations, business systems, and operational software.</p>
-            <div className="resume-list">
-              {careerStops.slice().reverse().map((stop) => (
-                <article key={stop.id}>
-                  <time>{stop.period}</time>
-                  <div><h3>{stop.title}</h3><p>{stop.summary}</p><small>{stop.skills.join(" · ")}</small></div>
-                </article>
-              ))}
-            </div>
-            <p className="placeholder-note">Replace this prototype content and add the final PDF in <code>public/resume.pdf</code>.</p>
-          </section>
-        </div>
-      )}
-
-      {panel === "about" && (
-        <div className="modal-backdrop" role="presentation" onMouseDown={() => setPanel(null)}>
-          <section className="pixel-modal" role="dialog" aria-modal="true" aria-labelledby="about-title" onMouseDown={(event) => event.stopPropagation()}>
-            <button className="close" onClick={() => setPanel(null)} aria-label="Close about panel">×</button>
-            <p className="modal-label">ABOUT THIS WORLD</p>
-            <h2 id="about-title">An interactive résumé, not a game to finish.</h2>
-            <p className="lead">The city is a visual layer over accessible résumé content. Every station is powered by structured data, so projects, wording, and entire locations can change without rebuilding the game.</p>
-          </section>
+      {panel && (
+        <div className="panel-backdrop" onMouseDown={() => setPanel(null)}>
+          <aside
+            className="story-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="panel-title"
+            onMouseDown={(event) => event.stopPropagation()}
+          >
+            <button className="panel-close" onClick={() => setPanel(null)} aria-label="Close panel">×</button>
+            {panel.kind === "district" && <DistrictStory district={panel.district} />}
+            {panel.kind === "resume" && <QuickResume />}
+            {panel.kind === "beyond" && <BeyondWork />}
+          </aside>
         </div>
       )}
     </main>
+  );
+}
+
+function DistrictStory({ district }: { district: CareerDistrict }) {
+  return (
+    <>
+      <p className="panel-kicker">{district.period} · CAREER DISTRICT</p>
+      <h2 id="panel-title">{district.title}</h2>
+      <p className="panel-subtitle">{district.subtitle}</p>
+      <p className="panel-lead">{district.summary}</p>
+
+      <div className="landmark-list">
+        {district.landmarks.map((landmark) => (
+          <article key={landmark.title}>
+            <span aria-hidden="true">{landmark.marker}</span>
+            <div>
+              <h3>{landmark.title}</h3>
+              <p>{landmark.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div className="skill-list" aria-label="Key skills">
+        {district.skills.map((skill) => <span key={skill}>{skill}</span>)}
+      </div>
+      <p className="review-note">First-pass content shell — detailed project stories will be added after the visual layout is approved.</p>
+    </>
+  );
+}
+
+function QuickResume() {
+  return (
+    <>
+      <p className="panel-kicker">QUICK RÉSUMÉ</p>
+      <h2 id="panel-title">Tushar Gupta</h2>
+      <p className="panel-subtitle">Software Developer · Problem Solver · Systems Thinker</p>
+      <p className="panel-lead">
+        I build cloud platforms, integrations, ERP systems, and operational software that connects digital workflows with real-world business operations.
+      </p>
+      <div className="resume-route">
+        {careerDistricts.map((district) => (
+          <article key={district.id}>
+            <time>{district.period}</time>
+            <div><h3>{district.title}</h3><p>{district.summary}</p></div>
+          </article>
+        ))}
+      </div>
+      <a className="panel-cta" href="mailto:tushar1994gupta@gmail.com">GET IN TOUCH</a>
+    </>
+  );
+}
+
+function BeyondWork() {
+  return (
+    <>
+      <p className="panel-kicker">SIDE QUEST CITY</p>
+      <h2 id="panel-title">Life beyond the terminal</h2>
+      <p className="panel-subtitle">Sports · Music · Community · Making</p>
+      <p className="panel-lead">
+        This destination will become the second panoramic world, using the same clickable-landmark system as Career City.
+      </p>
+      <div className="coming-soon">NEXT VISUAL MILESTONE</div>
+    </>
   );
 }

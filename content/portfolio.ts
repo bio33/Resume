@@ -1,124 +1,76 @@
-export type WorldId = "career" | "life";
-
-export type PortfolioStop = {
+export type CareerDistrict = {
   id: string;
-  world: WorldId;
-  shortLabel: string;
+  shortTitle: string;
   title: string;
+  subtitle: string;
   period: string;
-  eyebrow: string;
   summary: string;
-  mission: string;
-  impact: string;
   skills: string[];
-  accent: number;
-  x: number;
+  focus: number;
+  region: { left: number; width: number };
+  landmarks: Array<{ marker: string; title: string; description: string }>;
 };
 
-export const stops: PortfolioStop[] = [
+export const careerDistricts: CareerDistrict[] = [
   {
-    id: "education",
-    world: "career",
-    shortLabel: "EDU",
-    title: "Education Station",
+    id: "foundation",
+    shortTitle: "Foundation",
+    title: "Foundation Fields",
+    subtitle: "University District",
     period: "2012–2019",
-    eyebrow: "Manipal · Dalhousie",
-    summary: "Computer science foundations across India and Canada.",
-    mission: "Build a strong base in software engineering and applied computer science.",
-    impact: "B.Tech in Computer Science and a Master’s in Applied Computer Science.",
-    skills: ["Computer Science", "Java", "Systems", "Problem Solving"],
-    accent: 0x74c69d,
-    x: 360,
+    summary: "Computer science foundations built across Manipal University Jaipur and Dalhousie University in Canada.",
+    skills: ["Computer Science", "Software Engineering", "Systems", "Problem Solving"],
+    focus: 0.12,
+    region: { left: 2, width: 22 },
+    landmarks: [
+      { marker: "01", title: "Manipal University Jaipur", description: "B.Tech in Computer Science and the start of my engineering journey." },
+      { marker: "02", title: "Dalhousie University", description: "Master’s in Applied Computer Science with industry-focused learning." },
+    ],
   },
   {
     id: "early-career",
-    world: "career",
-    shortLabel: "API",
-    title: "Early Career Station",
-    period: "2018–2020",
-    eyebrow: "Lares Blockchain · IBM",
-    summary: "Data platforms, APIs, automation, and enterprise integration.",
-    mission: "Turn large datasets and legacy workflows into usable, connected services.",
-    impact: "Built crypto analytics capabilities and automated recurring enterprise support work.",
-    skills: ["Python", "AWS", "REST APIs", "Java", "DynamoDB"],
-    accent: 0x6bd5e1,
-    x: 850,
+    shortTitle: "Early Career",
+    title: "Early Career Harbor",
+    subtitle: "Blockchain + Enterprise",
+    period: "2016–2020",
+    summary: "The first professional chapter, combining data-heavy blockchain work with enterprise engineering and consulting.",
+    skills: ["Python", "Java", "REST APIs", "AWS", "Enterprise Systems"],
+    focus: 0.37,
+    region: { left: 24, width: 23 },
+    landmarks: [
+      { marker: "01", title: "Lares Blockchain", description: "Crypto analytics, distributed data, and automation at the harbor." },
+      { marker: "02", title: "IBM / Enterprise Work", description: "Structured enterprise systems, APIs, and business workflows." },
+    ],
   },
   {
     id: "cloud",
-    world: "career",
-    shortLabel: "AWS",
+    shortTitle: "Cloud",
     title: "Cloud Metropolis",
+    subtitle: "AWS + Data Systems",
     period: "2020–Present",
-    eyebrow: "LexisNexis",
-    summary: "Enterprise analytics and integration systems on AWS.",
-    mission: "Modernize high-volume data processing and expose trusted services across teams.",
-    impact: "Parallel cloud workflows reduced overall processing time by approximately 40%.",
+    summary: "Enterprise analytics and integration platforms designed for high-volume data, reliable APIs, and scalable cloud operations.",
     skills: ["AWS Glue", "Lambda", "Step Functions", "Redshift", "Microservices"],
-    accent: 0xffd166,
-    x: 1370,
+    focus: 0.61,
+    region: { left: 47, width: 24 },
+    landmarks: [
+      { marker: "01", title: "LexisNexis Platform", description: "Cloud-native data and integration systems serving enterprise workflows." },
+      { marker: "02", title: "Parallel Data Pipeline", description: "Distributed processing that reduced overall processing time by approximately 40%." },
+    ],
   },
   {
     id: "consultancy",
-    world: "career",
-    shortLabel: "BUILD",
-    title: "Tech Consultancy & Ventures",
-    period: "Current chapter",
-    eyebrow: "ERP · Weighbridge · Property",
-    summary: "Digital systems and real-world projects built from the ground up.",
-    mission: "Connect business operations, automate physical workflows, and execute projects end to end.",
-    impact: "Implemented Frappe ERP, deployed twin weighbridge platforms, and entered property development.",
+    shortTitle: "Consultancy",
+    title: "Tech Consultancy",
+    subtitle: "ERP + Weighbridge + Development",
+    period: "Current Chapter",
+    summary: "Independent work connecting business systems, physical operations, and property development from planning through delivery.",
     skills: ["Consulting", "Frappe ERP", "Flask", "PostgreSQL", "Project Delivery"],
-    accent: 0xf28482,
-    x: 1900,
-  },
-  {
-    id: "sport",
-    world: "life",
-    shortLabel: "PLAY",
-    title: "Sports Arena",
-    period: "Beyond work",
-    eyebrow: "Tennis · Future football slot",
-    summary: "Practice, movement, and a healthy competitive streak.",
-    mission: "Keep improving through repetition, patience, and play.",
-    impact: "This location is deliberately modular and can become a football arena later.",
-    skills: ["Consistency", "Focus", "Fitness"],
-    accent: 0x8ac926,
-    x: 450,
-  },
-  {
-    id: "music",
-    world: "life",
-    shortLabel: "MUSIC",
-    title: "Piano Room",
-    period: "Learning in progress",
-    eyebrow: "Recreation",
-    summary: "A quiet place for learning music one phrase at a time.",
-    mission: "Learn a creative skill without turning it into another deadline.",
-    impact: "A living progress space for songs, milestones, and experiments.",
-    skills: ["Curiosity", "Practice", "Creativity"],
-    accent: 0xc77dff,
-    x: 1080,
-  },
-  {
-    id: "community",
-    world: "life",
-    shortLabel: "NGO",
-    title: "Community Centre",
-    period: "Beyond work",
-    eyebrow: "NGO and community work",
-    summary: "The people, causes, and communities that matter outside work.",
-    mission: "Contribute time and skills to useful community efforts.",
-    impact: "Details will be added as the final portfolio story is refined.",
-    skills: ["Community", "Collaboration", "Service"],
-    accent: 0xffca3a,
-    x: 1710,
+    focus: 0.87,
+    region: { left: 71, width: 27 },
+    landmarks: [
+      { marker: "01", title: "ERP Business House", description: "Frappe ERP implementations across sales, purchasing, stock, and HR operations." },
+      { marker: "02", title: "Twin Weighbridge Facility", description: "The flagship multi-site platform for weighing, invoicing, e-invoicing, cameras, and reporting." },
+      { marker: "03", title: "Development Plot", description: "Property planning, budgeting, construction, and real-world project execution." },
+    ],
   },
 ];
-
-export const careerStops = stops.filter((stop) => stop.world === "career");
-export const lifeStops = stops.filter((stop) => stop.world === "life");
-
-export function getStops(world: WorldId) {
-  return stops.filter((stop) => stop.world === world);
-}
