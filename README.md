@@ -1,8 +1,8 @@
 # Tushar Gupta: Building Systems
 
-An interactive, retro pixel-art rÃ©sumÃ© that turns a professional timeline into an explorable city. Visitors can walk between career stations, inspect project stories, switch to a separate â€œBeyond Workâ€ line, or open a conventional quick rÃ©sumÃ©.
+An interactive, retro pixel-art résumé that turns a professional timeline into an explorable city. Visitors can walk between career stations, inspect project stories, switch to a separate "Beyond Work" line, or open a conventional quick résumé.
 
-> This repository is the first playable boilerplate. The content and placeholder art are intentionally modular while the final rÃ©sumÃ© story is being refined.
+> This repository is the first playable boilerplate. The content and placeholder art are intentionally modular while the final résumé story is being refined.
 
 ## What is included
 
@@ -10,7 +10,7 @@ An interactive, retro pixel-art rÃ©sumÃ© that turns a professional timeline 
 - Beyond Work city with replaceable sports, music, and community locations
 - Arrow-key, A/D, and touch movement
 - Contextual `E` interaction prompts
-- React project-detail and Quick RÃ©sumÃ© panels
+- React project-detail and Quick Résumé panels
 - Structured portfolio content separate from the game scene
 - Responsive layout and reduced-motion support
 - Production build, linting, and artifact checks
@@ -48,7 +48,7 @@ npm test
 ```text
 app/                    Page shell, metadata, and global styles
 components/             React UI and Phaser integration
-content/portfolio.ts    Editable stations and rÃ©sumÃ© content
+content/portfolio.ts    Editable stations and résumé content
 public/                 Future sprites, tilemaps, audio, and resume.pdf
 tests/                  Production-render checks
 docs/                   Architecture and roadmap notes
@@ -65,7 +65,7 @@ The current player, buildings, and scenery are code-drawn placeholders. Replace 
 - Replace placeholder geometry with original pixel sprites and tilemaps
 - Build the Twin Weighbridge flagship interaction
 - Add lightweight scenes for AWS pipelines, ERP transformation, and property development
-- Finalize rÃ©sumÃ© copy, links, and downloadable PDF
+- Finalize résumé copy, links, and downloadable PDF
 - Add screenshots, automated browser tests, and deployment workflow
 
 ## Asset policy
@@ -74,4 +74,4 @@ No third-party visual assets are included yet. Add every future asset and its li
 
 ## Licence
 
-Source code is released under the MIT License. Personal rÃ©sumÃ© content and future original artwork remain Â© Tushar Gupta unless explicitly stated otherwise.
+Source code is released under the MIT License. Personal résumé content and future original artwork remain © Tushar Gupta unless explicitly stated otherwise.
